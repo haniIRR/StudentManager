@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Manager | IndexedDB</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-100">
+    <div class="max-w-6xl mx-auto p-8">
+      <!-- Header -->
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold">Student Manager</h1>
+
+        <p class="text-gray-500 mt-2">Learning IndexedDB</p>
+      </div>
+
+      <!-- Statistics -->
+      <div class="grid grid-cols-4 gap-4 mb-8">
+        <div class="bg-white rounded-xl shadow p-5">
+          <p class="text-gray-500">Total Students</p>
+
+          <h2 id="totalStudents" class="text-3xl font-bold mt-3">0</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-5">
+          <p class="text-gray-500">Average Score</p>
+
+          <h2 id="averageScore" class="text-3xl font-bold mt-3">0</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-5">
+          <p class="text-gray-500">Highest Score</p>
+
+          <h2 id="highestScore" class="text-3xl font-bold mt-3">0</h2>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-5">
+          <p class="text-gray-500">Lowest Score</p>
+
+          <h2 id="lowestScore" class="text-3xl font-bold mt-3">0</h2>
+        </div>
+      </div>
+
+      <!-- Form -->
+
+      <div class="bg-white rounded-xl shadow p-6 mb-8">
+        <h2 class="text-2xl font-semibold mb-5">Add Student</h2>
+
+        <div class="grid grid-cols-4 gap-4">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Student Name"
+            class="border rounded-lg p-3"
+          />
+
+          <input
+            id="studentAge"
+            type="number"
+            placeholder="Age"
+            class="border rounded-lg p-3"
+          />
+
+          <input
+            id="studentScore"
+            type="number"
+            placeholder="Score"
+            class="border rounded-lg p-3"
+          />
+
+          <button id="addStudent" class="bg-blue-600 text-white rounded-lg">
+            Add Student
+          </button>
+        </div>
+      </div>
+
+      <!-- Search -->
+
+      <div class="bg-white rounded-xl shadow p-6 mb-8">
+        <h2 class="text-2xl font-semibold mb-5">Search Student</h2>
+
+        <div class="flex gap-4">
+          <input
+            id="searchId"
+            type="number"
+            placeholder="Student ID"
+            class="border rounded-lg p-3 flex-1"
+          />
+
+          <button
+            id="searchStudent"
+            class="bg-green-600 text-white px-6 rounded-lg"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+
+      <div class="flex gap-4 mb-8">
+        <button
+          id="showStudents"
+          class="bg-indigo-600 text-white px-5 py-3 rounded-lg"
+        >
+          Show Students
+        </button>
+
+        <button
+          id="clearDatabase"
+          class="bg-red-600 text-white px-5 py-3 rounded-lg"
+        >
+          Clear Database
+        </button>
+      </div>
+
+      <!-- Table -->
+
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-4 text-left">ID</th>
+
+              <th class="text-left">Name</th>
+
+              <th class="text-left">Age</th>
+
+              <th class="text-left">Score</th>
+
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentsTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
